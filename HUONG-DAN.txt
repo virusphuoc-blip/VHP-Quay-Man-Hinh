@@ -1,0 +1,61 @@
+VHP - QUAY MÀN HÌNH  1.0.1  |  WINDOWS x64
+Bản quyền © VHP Media
+Email  lienhe@vhphuoc.io.vn
+SĐT    0988474228
+
+BẮT ĐẦU
+1. Chỉ cần sao chép và mở VHP - Quay Màn Hình.exe.
+   Nhấn F1 trong cửa sổ chính để xem lại hướng dẫn.
+2. Chọn nguồn hình.
+   • Toàn màn hình — chọn một màn hình trong danh sách.
+   • Chọn vùng — chọn màn hình, nhấn Khoanh vùng và kéo chuột.
+     Nhấn Esc hoặc chuột phải để hủy. Vùng nhỏ nhất là 64 × 64 pixel.
+   • Cửa sổ — chọn ứng dụng đang mở. Giữ cửa sổ đó ở trạng thái
+     bình thường hoặc phóng to trong lúc quay.
+   Nhấn nút mũi tên tròn để tải lại danh sách nguồn và thiết bị.
+3. Chọn âm thanh. Mặc định ứng dụng thu tiếng máy và tắt micro.
+   Bật cả hai để thu đồng thời. Hai nguồn được trộn thành một đường
+   âm thanh stereo. Âm thanh máy tính bao gồm mọi ứng dụng phát ra
+   thiết bị đã chọn, kể cả khi bạn chỉ quay một cửa sổ.
+   Tắt cả hai để quay video không âm thanh.
+4. Nhấn Bắt đầu quay. Ứng dụng đếm ngược 3 giây rồi tự thu nhỏ
+   theo thiết lập mặc định. Có thể hủy trong khi đếm ngược.
+5. Nhấn Ctrl + Shift + F9 để dừng và lưu. Đợi thông báo Đã lưu video.
+   Nhấn Xem video để phát lại hoặc nút Video để mở thư mục.
+   Thư mục mặc định là Videos\VHP trong hồ sơ Windows của bạn.
+
+ĐIỀU KHIỂN TRONG KHI QUAY
+• Ctrl + Shift + F9     Bắt đầu, hủy đếm ngược hoặc dừng và lưu.
+• Ctrl + Shift + F10    Tạm dừng hoặc tiếp tục.
+• Các phím này hoạt động khi ứng dụng đang chạy và đăng ký được
+  phím tắt. Nếu phím bận, dùng nút trên cửa sổ hoặc nhấp chuột phải
+  vào biểu tượng VHP ở khay hệ thống, gần đồng hồ Windows.
+• Nút X trong khi quay sẽ yêu cầu lưu video rồi mới thoát.
+  Tránh tắt nguồn hoặc kết thúc tiến trình trước khi lưu xong.
+
+CÀI ĐẶT
+Nhấn biểu tượng bánh răng để thay đổi tốc độ 15, 24, 30 hoặc 60 FPS,
+chất lượng, đếm ngược 0, 3, 5 hoặc 10 giây, hiển thị con trỏ, hiệu ứng
+nhấp chuột, tự thu nhỏ và mã hóa phần cứng. Tốc độ thực tế phụ thuộc
+vào máy và nội dung. Cân bằng, 30 FPS là cấu hình ban đầu.
+Video lưu cục bộ dưới dạng MP4 (H.264, AAC khi bật âm thanh).
+Cấu hình được lưu tại %LOCALAPPDATA%\VHP Media\QuayManHinh\options.json.
+Chế độ quay và vùng chọn được thiết lập lại khi mở ứng dụng.
+Ứng dụng kiểm tra dung lượng ổ đĩa cục bộ và cố gắng dừng, lưu khi
+dung lượng trống còn dưới 64 MB. Hãy bảo đảm đủ chỗ trước khi quay.
+
+YÊU CẦU VÀ XỬ LÝ SỰ CỐ
+• Windows 10/11 x64 có Media Foundation. Bản N cần Media Feature Pack.
+• Tệp EXE đã bao gồm .NET và các thư viện Visual C++ cần thiết.
+  Lần mở đầu, chương trình tự giải nén vào thư mục tạm của người dùng.
+  Cần quyền ghi và dung lượng trống tại đó.
+• Nếu không nghe tiếng, kiểm tra đúng thiết bị đang phát, quyền micro
+  của ứng dụng desktop trong Cài đặt Windows và thử quay ngắn.
+• Nếu bị giật, giảm FPS hoặc thu nhỏ vùng quay. Nếu không khởi động
+  được bộ mã hóa, thử tắt mã hóa phần cứng. Một số nội dung được
+  bảo vệ có thể hiện màu đen trong bản quay.
+• Dùng nút Thay đổi để chọn thư mục có quyền ghi.
+
+Ứng dụng dùng ScreenRecorderLib 7.0.1 theo giấy phép MIT.
+Giấy phép và các thông báo đi kèm được giải nén trong thư mục Notices
+cạnh tệp hướng dẫn này.

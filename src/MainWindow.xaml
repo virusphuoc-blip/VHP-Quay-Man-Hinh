@@ -1,0 +1,150 @@
+<Window x:Class="VhpRecorder.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="VHP - Quay Màn Hình" Icon="VHP.ico"
+ Width="664" SizeToContent="Height" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanMinimize"
+ Background="#F4F7FC" FontFamily="Segoe UI" FontSize="14" Foreground="{StaticResource Ink}" UseLayoutRounding="True"
+ TextOptions.TextFormattingMode="Display" Closing="OnClosing" SourceInitialized="OnSourceInitialized">
+ <WindowChrome.WindowChrome><WindowChrome CaptionHeight="0" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0"/></WindowChrome.WindowChrome>
+ <Border BorderBrush="#CCD7E7" BorderThickness="1">
+ <DockPanel>
+  <Grid DockPanel.Dock="Top" Height="70" Background="Transparent" MouseLeftButtonDown="DragTitle" Margin="20,0,14,0">
+   <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+    <Image Source="VHP.png" Width="40" Height="40" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <TextBlock Margin="12,0,0,0" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"><Run Foreground="{StaticResource Blue}">VHP</Run> - Quay Màn Hình</TextBlock>
+   </StackPanel>
+   <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Height="36">
+    <Button Click="OpenFolder" ToolTip="Mở thư mục video"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" Margin="0,0,8,0"/><TextBlock>Video</TextBlock></StackPanel></Button>
+    <Button Name="Gear" Click="TogglePrefs" ToolTip="Cài đặt"><TextBlock Style="{StaticResource Icon}" Text="&#xE713;"/></Button>
+    <Border Width="1" Background="#D5DEEB" Margin="8,7"/>
+    <Button Click="MinimizeApp" ToolTip="Thu nhỏ" Width="38"><TextBlock Style="{StaticResource Icon}" FontSize="13" Text="&#xE921;"/></Button>
+    <Button Click="CloseApp" ToolTip="Đóng" Width="38"><TextBlock Style="{StaticResource Icon}" FontSize="13" Text="&#xE8BB;"/></Button>
+   </StackPanel>
+  </Grid>
+  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Height="46" VerticalAlignment="Center" HorizontalAlignment="Center" TextElement.Foreground="{StaticResource Mute}" TextElement.FontSize="12">
+   <TextBlock VerticalAlignment="Center" FontWeight="SemiBold">© VHP Media</TextBlock>
+   <TextBlock VerticalAlignment="Center" Foreground="#99A9BE" Margin="12,0">•</TextBlock>
+   <TextBlock VerticalAlignment="Center">lienhe@vhphuoc.io.vn</TextBlock>
+   <TextBlock VerticalAlignment="Center" Foreground="#99A9BE" Margin="12,0">•</TextBlock>
+   <TextBlock VerticalAlignment="Center">SĐT 0988474228</TextBlock>
+  </StackPanel>
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+  <StackPanel Margin="20,0">
+   <Border CornerRadius="15" Height="142">
+    <Border.Background><LinearGradientBrush StartPoint="0,0.3" EndPoint="1,0.7">
+     <GradientStop Color="#101C38"/><GradientStop Color="#163675" Offset=".64"/><GradientStop Color="#102653" Offset="1"/>
+    </LinearGradientBrush></Border.Background>
+    <Grid>
+     <Canvas Name="Wave" IsHitTestVisible="False" ClipToBounds="True" Margin="0,1" SizeChanged="DrawWave"/>
+     <StackPanel VerticalAlignment="Center" Margin="24,0,0,0" HorizontalAlignment="Left">
+      <StackPanel Orientation="Horizontal" Margin="2,0,0,2">
+       <Ellipse Name="Lamp" Width="9" Height="9" Fill="#57E5B4" Margin="0,1,9,0"/>
+       <TextBlock Name="Status" FontSize="14" FontWeight="SemiBold" Foreground="White" Text="Sẵn sàng"/>
+      </StackPanel>
+      <TextBlock Name="ClockText" FontFamily="Segoe UI" FontWeight="SemiBold" Typography.NumeralAlignment="Tabular" FontSize="42" Foreground="White" Text="00:00:00"/>
+      <TextBlock Name="Summary" Foreground="#CCDEF9" FontSize="13" Margin="2,2,0,0"/>
+     </StackPanel>
+     <StackPanel VerticalAlignment="Center" Margin="0,0,24,0" HorizontalAlignment="Right">
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+       <Button Name="PauseButton" Background="#324F83" Visibility="Collapsed" Margin="0,0,8,0" Foreground="White" Click="PauseClick" Height="48" MinWidth="102">Tạm dừng</Button>
+       <Button Name="ActionButton" Click="ActionClick" Background="#EC384D" Foreground="White" Height="48" MinWidth="170" Padding="16,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+         <Grid Width="21" Height="21" Margin="0,0,10,0">
+          <Ellipse Stroke="White" StrokeThickness="1.5"/>
+          <Border Name="RecordSymbol" Width="11" Height="11" CornerRadius="6" Background="White"/>
+         </Grid>
+         <TextBlock Name="ActionText" FontWeight="SemiBold" FontSize="16" Text="Bắt đầu quay"/>
+        </StackPanel>
+       </Button>
+      </StackPanel>
+      <TextBlock Name="Shortcut" Margin="0,9,0,0" Foreground="#F1F6FF" FontSize="13" HorizontalAlignment="Center" Text="Ctrl + Shift + F9"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+   <Border Name="Saved" Visibility="Collapsed" Background="#E2F5F0" Margin="0,10,0,0" CornerRadius="9" Padding="12,3">
+    <DockPanel>
+     <Button DockPanel.Dock="Right" Click="PlayFile" Foreground="#007465">Xem video</Button>
+     <TextBlock Name="SavedText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" FontSize="13" Foreground="#086655"/>
+    </DockPanel>
+   </Border>
+   <Grid Margin="0,12,0,0">
+    <StackPanel Name="Sources">
+     <Border Style="{StaticResource Card}">
+      <StackPanel>
+       <DockPanel>
+        <Button DockPanel.Dock="Right" Click="RefreshClick" ToolTip="Cập nhật màn hình, cửa sổ và thiết bị âm thanh" HorizontalAlignment="Right" Padding="4,2" Foreground="{StaticResource Mute}"><TextBlock Style="{StaticResource Icon}" FontSize="15" Text="&#xE72C;"/></Button>
+        <TextBlock Style="{StaticResource Label}">Nguồn hình</TextBlock>
+       </DockPanel>
+       <UniformGrid Rows="1" Margin="-4,11,-4,10">
+        <RadioButton x:Name="Full" Checked="ModeChanged" Margin="4,0" IsChecked="True">
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE7F4;" Margin="0,0,9,0"/><TextBlock>Toàn màn hình</TextBlock></StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="Area" Checked="ModeChanged" Margin="4,0">
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xEF20;" Margin="0,0,9,0"/><TextBlock>Chọn vùng</TextBlock></StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="Single" Checked="ModeChanged" Margin="4,0">
+         <StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8A7;" Margin="0,0,9,0"/><TextBlock>Cửa sổ</TextBlock></StackPanel>
+        </RadioButton>
+       </UniformGrid>
+       <DockPanel>
+        <Button DockPanel.Dock="Right" Name="SelectArea" Visibility="Collapsed" Background="#E9F1FF" Foreground="{StaticResource Blue}" Click="SelectClick" Margin="8,0,0,0">Khoanh vùng</Button>
+        <Grid><ComboBox x:Name="DisplayList" AutomationProperties.Name="Màn hình" SelectionChanged="DisplayChanged"/>
+        <ComboBox x:Name="WindowList" AutomationProperties.Name="Cửa sổ" Visibility="Collapsed" SelectionChanged="SummaryChanged"/></Grid>
+       </DockPanel>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+      <Grid>
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="35"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <StackPanel>
+        <DockPanel Margin="0,0,0,11">
+         <CheckBox Name="SystemOn" DockPanel.Dock="Right" ToolTip="Thu âm thanh máy tính" AutomationProperties.Name="Âm thanh máy tính" Click="AudioClick"/>
+         <TextBlock Style="{StaticResource Icon}" Text="&#xE767;" Margin="0,0,9,0" Foreground="{StaticResource Blue}"/>
+         <TextBlock Style="{StaticResource Label}">Âm thanh máy tính</TextBlock>
+        </DockPanel>
+        <ComboBox x:Name="Outputs" AutomationProperties.Name="Thiết bị phát" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+       </StackPanel>
+       <Border Width="1" Background="{StaticResource Line}" Grid.Column="1"/>
+       <StackPanel Grid.Column="2">
+        <DockPanel Margin="0,0,0,11">
+         <CheckBox Name="MicOn" DockPanel.Dock="Right" ToolTip="Thu giọng nói" AutomationProperties.Name="Micro" Click="AudioClick"/>
+         <TextBlock Style="{StaticResource Icon}" Text="&#xE720;" Margin="0,0,9,0" Foreground="{StaticResource Blue}"/>
+         <TextBlock Style="{StaticResource Label}">Micro</TextBlock>
+        </DockPanel>
+        <ComboBox x:Name="Inputs" AutomationProperties.Name="Thiết bị thu" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+       </StackPanel>
+      </Grid>
+     </Border>
+     <Border Style="{StaticResource Card}" Margin="0,12,0,0" Padding="17,12">
+      <DockPanel>
+       <Button DockPanel.Dock="Right" Foreground="{StaticResource Blue}" Click="Browse" BorderBrush="{StaticResource Line}" Margin="12,0,0,0" Padding="14,6" VerticalAlignment="Center">Thay đổi</Button>
+       <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" Foreground="{StaticResource Blue}" FontSize="20" Margin="0,0,12,0"/>
+       <StackPanel>
+        <TextBlock Style="{StaticResource Label}">Lưu video tại</TextBlock>
+        <TextBlock Name="SavePath" Foreground="{StaticResource Mute}" FontSize="13" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+       </StackPanel>
+      </DockPanel>
+     </Border>
+    </StackPanel>
+    <Border Name="Preferences" Style="{StaticResource Card}" Visibility="Collapsed">
+     <StackPanel>
+      <DockPanel><Button DockPanel.Dock="Right" Click="TogglePrefs" Background="{StaticResource Blue}" Foreground="White" Padding="20,6">Xong</Button>
+       <TextBlock Style="{StaticResource Label}" FontSize="17">Cài đặt quay</TextBlock></DockPanel>
+      <UniformGrid Rows="1" Margin="-5,12,-5,14">
+       <StackPanel Margin="5,0"><TextBlock Margin="0,0,0,6">Tốc độ khung hình</TextBlock><ComboBox Name="Rates" SelectionChanged="SummaryChanged"/></StackPanel>
+       <StackPanel Margin="5,0"><TextBlock Margin="0,0,0,6">Chất lượng</TextBlock><ComboBox Name="Quality"/></StackPanel>
+       <StackPanel Margin="5,0"><TextBlock Margin="0,0,0,6">Đếm ngược</TextBlock><ComboBox Name="Delays"/></StackPanel>
+      </UniformGrid>
+      <DockPanel Height="36"><CheckBox DockPanel.Dock="Right" Name="CursorOn" AutomationProperties.Name="Con trỏ"/><TextBlock VerticalAlignment="Center">Hiển thị con trỏ chuột</TextBlock></DockPanel>
+      <DockPanel Height="36"><CheckBox DockPanel.Dock="Right" Name="ClicksOn" AutomationProperties.Name="Nhấp chuột"/><TextBlock VerticalAlignment="Center">Đánh dấu vị trí nhấp chuột</TextBlock></DockPanel>
+      <DockPanel Height="36"><CheckBox DockPanel.Dock="Right" Name="AutoHide" AutomationProperties.Name="Thu nhỏ"/><TextBlock VerticalAlignment="Center">Tự thu nhỏ khi bắt đầu quay</TextBlock></DockPanel>
+      <DockPanel Height="36"><CheckBox DockPanel.Dock="Right" Name="Hardware" AutomationProperties.Name="Tăng tốc"/><TextBlock VerticalAlignment="Center">Dùng bộ mã hóa phần cứng nếu có</TextBlock></DockPanel>
+      <Border Background="#F1F5FB" CornerRadius="7" Padding="12,9" Margin="0,10,0,0">
+       <TextBlock Name="HotkeyHelp" FontSize="13" Foreground="{StaticResource Mute}" TextWrapping="Wrap"/>
+      </Border>
+     </StackPanel>
+    </Border>
+   </Grid>
+  </StackPanel>
+  </ScrollViewer>
+ </DockPanel>
+ </Border>
+</Window>

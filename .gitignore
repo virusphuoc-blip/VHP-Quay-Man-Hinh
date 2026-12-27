@@ -1,0 +1,15 @@
+build/
+src/bin/
+src/obj/
+.vs/
+*.user
+*.mp4
+/VHP/
+*.exe
+*.pdb
+*.log
+*.zip
+*.wav
+.env
+.env.*
+__pycache__/

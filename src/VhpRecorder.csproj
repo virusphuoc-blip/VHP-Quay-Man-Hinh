@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Platform>x64</Platform>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>../branding/VHP.ico</ApplicationIcon>
+    <AssemblyName>VHP - Quay Màn Hình</AssemblyName>
+    <RootNamespace>VhpRecorder</RootNamespace>
+    <Company>VHP Media</Company>
+    <Authors>VHP Media</Authors>
+    <Copyright>© VHP Media - lienhe@vhphuoc.io.vn - SĐT 0988474228</Copyright>
+    <Version>1.0.1</Version>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms"/>
+    <PackageReference Include="ScreenRecorderLib" Version="7.0.1" GeneratePathProperty="true"/>
+    <Resource Include="../branding/VHP.png" Link="VHP.png"/>
+    <Resource Include="../branding/VHP.ico" Link="VHP.ico"/>
+    <None Include="$(PkgScreenRecorderLib)/LICENSE" Link="Notices/ScreenRecorderLib-LICENSE.txt" CopyToOutputDirectory="PreserveNewest"/>
+    <None Include="../HUONG-DAN.txt" Link="HUONG-DAN.txt" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+  <PropertyGroup Condition="'$(PortableBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);PORTABLE_BUILD</DefineConstants>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+    <AllowedReferenceRelatedFileExtensions>.none</AllowedReferenceRelatedFileExtensions>
+    <SatelliteResourceLanguages>vi;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(PortableBuild)' == 'true'">
+    <None Include="$(CrtDir)/vcruntime140.dll;$(CrtDir)/vcruntime140_1.dll;$(CrtDir)/msvcp140.dll;$(CrtDir)/concrt140.dll"
+          Link="%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest"/>
+  </ItemGroup>
+  <Target Name="IncludeRuntimeNotices" BeforeTargets="ComputeResolvedFilesToPublishList" DependsOnTargets="ResolveFrameworkReferences" Condition="'$(PortableBuild)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" RelativePath="Notices/NET-LICENSE.txt" />
+      <ResolvedFileToPublish Include="%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" RelativePath="Notices/NET-THIRD-PARTY-NOTICES.txt" />
+      <ResolvedFileToPublish Include="%(ResolvedRuntimePack.PackageDirectory)/LICENSE" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.WindowsDesktop.App'" RelativePath="Notices/Desktop-LICENSE.txt" />
+    </ItemGroup>
+  </Target>
+  <PropertyGroup Condition="'$(SmokeTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);SMOKE</DefineConstants>
+    <StartupObject>VhpRecorder.SmokeTest</StartupObject>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(SmokeTest)' == 'true'">
+    <Compile Include="../tests/SmokeTest.cs" />
+  </ItemGroup>
+</Project>
